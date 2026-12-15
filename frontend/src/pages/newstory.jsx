@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
  import axios from "axios";
+ import { API } from "../api";
 
 function NewStory() {
     const navigate = useNavigate();
@@ -110,7 +111,7 @@ function NewStory() {
 
     try {
         const response = await axios.post(
-            "http://127.0.0.1:8000/stories",
+            `${API}/stories`,
             formData,
             {
                 headers: {

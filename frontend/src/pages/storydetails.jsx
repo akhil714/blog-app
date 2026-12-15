@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import axios from "axios";
 import { useNavigate, useParams } from "react-router-dom";
+import { API } from "../api";
 
 function StoryDetails() {
     const { id } = useParams();
@@ -18,7 +19,7 @@ function StoryDetails() {
 
             try {
                 const response = await axios.get(
-                    `http://127.0.0.1:8000/stories/${id}`,
+                    `${API}/stories/${id}`,
                     {
                         headers: {
                             Authorization: `Bearer ${accessToken}`,
@@ -63,7 +64,7 @@ function StoryDetails() {
             </p>
             {story.image && (
                 <img
-                    src={`http://127.0.0.1:8000${story.image}`}
+                    src={`${API}${story.image}`}
                     alt={story.title}
                     className="mt-8 max-h-[28rem] w-full rounded-xl object-cover"
                 />

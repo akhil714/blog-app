@@ -1,7 +1,8 @@
 import { useEffect, useState } from "react";
 import axios from "axios";
+import { API } from "../api";
 
-const API_URL = "http://127.0.0.1:8000/users";
+const API_URL = `${API}/users`;
 
 function getErrorMessage(error) {
     const data = axios.isAxiosError(error) ? error.response?.data : null;

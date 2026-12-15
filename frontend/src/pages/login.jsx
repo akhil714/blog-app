@@ -2,6 +2,7 @@ import { useState } from "react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
 import { IoEyeOutline, IoEyeOffOutline } from "react-icons/io5";
 import axios from "axios";
+import { API } from "../api";
 
 function Login() {
     const navigate = useNavigate();
@@ -30,7 +31,7 @@ function Login() {
 
         try {
             const response = await axios.post(
-                "http://127.0.0.1:8000/login/",
+                `${API}/login/`,
                 {
                     username: formData.username,
                     password: formData.password,

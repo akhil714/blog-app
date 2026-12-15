@@ -1,5 +1,6 @@
 import { useState ,useEffect} from "react";
 import axios from "axios";
+import {APi} from "../api"
 import { useNavigate } from "react-router-dom";
 
 function Library(){
@@ -16,7 +17,7 @@ function Library(){
             }
 
             try {
-                const response = await axios.get("http://127.0.0.1:8000/published", {
+                const response = await axios.get(`${API}/published`, {
                     headers: { Authorization: `Bearer ${accessToken}` },
                 });
                 setSavedPosts(response.data);
@@ -37,7 +38,7 @@ function Library(){
 
         try {
             const response = await axios.get(
-                "http://127.0.0.1:8000/category",
+                `${API}/published`,
                 {
                     params: { category: lib },
                     headers: { Authorization: `Bearer ${accessToken}` },

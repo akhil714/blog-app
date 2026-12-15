@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import axios from "axios";
+import { API } from "../api";
 
 function getErrorMessage(error) {
     const data = axios.isAxiosError(error) ? error.response?.data : null;
@@ -50,7 +51,7 @@ function Register() {
 
         setIsSubmitting(true);
         try {
-            await axios.post("http://127.0.0.1:8000/createuser/", {
+            await axios.post(`${API}/createuser/`, {
                 first_name: formData.first_name,
                 last_name: formData.last_name,
                 username: formData.username,

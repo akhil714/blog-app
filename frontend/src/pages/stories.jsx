@@ -1,6 +1,7 @@
 import { useState ,useEffect} from "react";
 import { useNavigate } from "react-router-dom";
 import axios from "axios";
+import { API } from "../api";
 
 function Story(){
     const storyItems=["Drafts","Published","Unlisted"]
@@ -19,7 +20,7 @@ function Story(){
 
             try {
                 const response = await axios.get(
-                    "http://127.0.0.1:8000/author",
+                    `${API}/author`,
                     {
                         headers: {
                             Authorization: `Bearer ${accessToken}`,
@@ -47,7 +48,7 @@ function Story(){
 
         try {
             const response = await axios.get(
-                "http://127.0.0.1:8000/author",
+                `${API}/author`,
                 {
                     headers: {
                         Authorization: `Bearer ${accessToken}`,
