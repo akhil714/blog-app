@@ -17,7 +17,7 @@ function Library(){
             }
 
             try {
-                const response = await axios.get(`${API}/published`, {
+                const response = await axios.get(`${API}/category`, {
                     headers: { Authorization: `Bearer ${accessToken}` },
                 });
                 setSavedPosts(response.data);
