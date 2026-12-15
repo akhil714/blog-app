@@ -95,7 +95,7 @@ function Library(){
                         <p className="mt-2 line-clamp-2 text-gray-600"> {post.content} </p> 
                         
                     </div> 
-                    {post.image && ( <img src={`http://localhost:8000${post.image}`} alt={post.title}
+                    {post.image && ( <img src={`${API}${post.image}`} alt={post.title}
                      className="h-30 w-40 rounded-lg object-cover" /> )} 
                      </div> 
                     ))}

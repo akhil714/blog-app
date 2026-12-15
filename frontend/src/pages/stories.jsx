@@ -122,7 +122,7 @@ function Story(){
 
         {story.image && (
             <img
-                src={`http://localhost:8000${story.image}`}
+                src={`${API}${story.image}`}
                 alt={story.title}
                 className="h-28 w-40 rounded-lg object-cover"
             />
