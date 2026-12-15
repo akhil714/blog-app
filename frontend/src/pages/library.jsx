@@ -1,6 +1,6 @@
 import { useState ,useEffect} from "react";
 import axios from "axios";
-import {APi} from "../api"
+import {API} from "../api"
 import { useNavigate } from "react-router-dom";
 
 function Library(){
