@@ -78,6 +78,19 @@ class UserRegistrationEndpointTests(TestCase):
         user = User.objects.get(username="new-user")
         self.assertTrue(user.check_password("V3ry-Long-Random-Passphrase!"))
 
+    def test_createuser_route_used_by_frontend_registers_user(self):
+        response = self.client.post(
+            "/createuser/",
+            {
+                "username": "frontend-user",
+                "password": "V3ry-Long-Random-Passphrase!",
+            },
+            format="json",
+        )
+
+        self.assertEqual(response.status_code, 201)
+        self.assertTrue(User.objects.filter(username="frontend-user").exists())
+
     def test_rejects_duplicate_username(self):
         User.objects.create_user(
             username="existing-user",

@@ -8,6 +8,7 @@ urlpatterns = [
     path('published',is_published),
     path('category', by_category, name="by_category"),
     path('register', create_user, name="register"),
+    path('createuser/', create_user, name="create_user"),
     path('users', get_user, name="current_user"),
     path('author', by_author, name="by_author")
 
